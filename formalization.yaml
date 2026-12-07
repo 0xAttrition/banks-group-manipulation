@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "A Group of Voters Can Manipulate the Banks Set"
+  description: >-
+    A Lean 4 proof that the Banks set is not group-strategyproof for Kelly's extension,
+    with strict preferences and an odd number of voters. There is a profile in which a
+    group can misreport so that every member strictly prefers every new winner to every
+    honest winner.
+  authors:
+    - "0xAttrition"
+  license: "MIT"
+  responsible_maintainers:
+    - "0xAttrition"
+
+classification:
+  arxiv: ["cs.GT", "econ.TH", "math.CO"]
+  msc2020: ["91B14", "05C20", "05D40"]
+
+sources:
+  - title: "The Banks Set Is Kelly-Strategyproof"
+    authors:
+      - "0xAttrition"
+    id: "doi:10.5281/zenodo.24946981"
+    type: "original-proof"
+    relationship: "background"
+    note: "Single voters and groups with identical preferences cannot manipulate. Leaves groups with different preferences open."
+  - title: "Group-Strategyproof Irresolute Social Choice Functions"
+    authors:
+      - "Felix Brandt"
+    id: "https://ijcai.org/proceedings/2011/0025.pdf"
+    type: "article"
+    location: "IJCAI 2011, pages 79-84"
+    relationship: "background"
+    note: "Shows that groups can manipulate the Banks set when voters may be indifferent between alternatives."
+  - title: "Set-monotonicity implies Kelly-strategyproofness"
+    authors:
+      - "Felix Brandt"
+    id: "doi:10.1007/s00355-015-0881-8"
+    type: "article"
+    location: "Social Choice and Welfare, 45(4):793-804 (2015)"
+    relationship: "background"
+    note: "Set-monotonic rules are Kelly-strategyproof, also for groups. The Banks set is not set-monotonic."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Existence of a manipulable profile. The proof gives no explicit example and no bound
+    on its size.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "BanksGroup.banks_group_manipulable_strong"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "BanksGroup.banks_group_manipulable"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: "Proof discovery and Lean 4.36.0 formalization with Mathlib."
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "Local desktop (Ryzen 9 7950X3D)"
+  spend_usd: "subscription-based"
+
+fidelity:
+  divergences: >-
+    None known. The definitions are those of the banks-kelly-strategyproof repository.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini 4 Neon"
+  notes: >-
+    Gemini 4 Neon read the written proof and the Lean file, rebuilt it, and checked the
+    definitions, the final statements and the axioms.
+
+alignment:
+  namespace: "BanksGroup"
+  statements:
+    - source: "The Banks set is not group-strategyproof for Kelly's extension with strict preferences"
+      lean: "BanksGroup.banks_group_manipulable"
+      module: "Solution"
+      status: "proved"
+    - source: "Every member of the group strictly prefers every new winner to every honest winner"
+      lean: "BanksGroup.banks_group_manipulable_strong"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "The Lean 4 and Mathlib teams."
