@@ -19,18 +19,27 @@ classification:
   msc2020: ["91B14", "05C20", "05D40"]
 
 sources:
+  - title: "A Group of Voters Can Manipulate the Banks Set"
+    authors:
+      - "0xAttrition"
+    id: "https://github.com/0xAttrition/banks-group-manipulation"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original proof and its Lean 4 formalization. Web, arXiv and citation searches in
+      December 2026 found no earlier proof for strict preferences.
   - title: "The Banks Set Is Kelly-Strategyproof"
     authors:
       - "0xAttrition"
     id: "doi:10.5281/zenodo.24946981"
-    type: "original-proof"
+    type: "paper"
     relationship: "background"
     note: "Single voters and groups with identical preferences cannot manipulate. Leaves groups with different preferences open."
   - title: "Group-Strategyproof Irresolute Social Choice Functions"
     authors:
       - "Felix Brandt"
     id: "https://ijcai.org/proceedings/2011/0025.pdf"
-    type: "article"
+    type: "paper"
     location: "IJCAI 2011, pages 79-84"
     relationship: "background"
     note: "Shows that groups can manipulate the Banks set when voters may be indifferent between alternatives."
@@ -38,12 +47,26 @@ sources:
     authors:
       - "Felix Brandt"
     id: "doi:10.1007/s00355-015-0881-8"
-    type: "article"
+    type: "paper"
     location: "Social Choice and Welfare, 45(4):793-804 (2015)"
     relationship: "background"
     note: "Set-monotonic rules are Kelly-strategyproof, also for groups. The Banks set is not set-monotonic."
 
-related_formalizations: []
+  - title: "Tournament Solutions"
+    authors:
+      - "Felix Brandt"
+      - "Markus Brill"
+      - "Paul Harrenstein"
+    id: "doi:10.1017/CBO9781107446984.004"
+    type: "book"
+    location: "Handbook of Computational Social Choice, Chapter 3, Cambridge University Press (2016)"
+    relationship: "background"
+    note: "Table 3.2 and Section 3.4 say which other tournament solutions are Kelly-strategyproof."
+
+related_formalizations:
+  - id: "https://github.com/0xAttrition/banks-kelly-strategyproof"
+    relationship: "other"
+    note: "Proves the opposite answer for single voters. The definitions here are copied from it."
 
 status:
   scope: >-
