@@ -1,5 +1,7 @@
 # A group of voters can manipulate the Banks set
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24952782.svg)](https://doi.org/10.5281/zenodo.24952782)
+
 0xAttrition, 2026
 
 One voter can't get a better Banks set by lying. A group of voters can.
@@ -57,3 +59,18 @@ The proof and the Lean code were found with AI (Claude Opus 5.5), and audited wi
 - F. Brandt. Set-monotonicity implies Kelly-strategyproofness. Social Choice and Welfare 45 (2015), 793–804.
 - F. Brandt, M. Brill, P. Harrenstein. Tournament solutions. Handbook of Computational Social Choice, chapter 3. Cambridge University Press, 2016.
 - 0xAttrition. The Banks set is Kelly-strategyproof. Zenodo, 2026. [10.5281/zenodo.24946981](https://doi.org/10.5281/zenodo.24946981)
+
+## Citation
+
+```bibtex
+@misc{0xAttrition2026group,
+  author    = {0xAttrition},
+  title     = {A Group of Voters Can Manipulate the Banks Set},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0},
+  doi       = {10.5281/zenodo.24952782},
+  url       = {https://doi.org/10.5281/zenodo.24952782}
+}
+```

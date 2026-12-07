@@ -22,7 +22,7 @@ sources:
   - title: "A Group of Voters Can Manipulate the Banks Set"
     authors:
       - "0xAttrition"
-    id: "https://github.com/0xAttrition/banks-group-manipulation"
+    id: "doi:10.5281/zenodo.24952782"
     type: "original-proof"
     relationship: "other"
     note: >-
